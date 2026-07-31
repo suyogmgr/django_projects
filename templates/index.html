@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+
+    {%for task in tasks%}
+    <p>{{ task.description }}</p>
+
+        {% if task.is_completed %}
+            <p>Completed ✅</p>
+        {% else %}
+            <p>Pending ❌</p>
+        {% endif %}
+        
+    {% empty %}
+    <p>No task found </p>
+    {%endfor%}
+
+
+    <a href="{% url 'create_task' %}">Create Tasks</a>
+</body> 
+</html>
